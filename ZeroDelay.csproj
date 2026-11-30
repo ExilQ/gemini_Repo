@@ -9,10 +9,6 @@
     <SelfContained>true</SelfContained>
     <PublishReadyToRun>true</PublishReadyToRun>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <AssemblyName>ZeroDelay</AssemblyName>
+    <AssemblyName>ZeroDelaySandbox</AssemblyName>
   </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="System.Management" Version="8.0.0" />
-  </ItemGroup>
 </Project>

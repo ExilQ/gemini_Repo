@@ -1,55 +1,42 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Package Name="ZeroDelay Launcher"
+  <Package Name="ZeroDelay Sandbox"
            Manufacturer="ZeroDelay"
-           Version="1.0.0"
+           Version="2.0.0"
            UpgradeCode="7B4E2A91-8F3C-4D5A-9E12-6C0A1F8B3E41"
            Scope="perMachine">
 
-    <MajorUpgrade DowngradeErrorMessage="더 최신 버전의 ZeroDelay Launcher가 이미 설치되어 있습니다." />
+    <MajorUpgrade DowngradeErrorMessage="더 최신 버전의 ZeroDelay Sandbox가 이미 설치되어 있습니다." />
     <MediaTemplate EmbedCab="yes" />
 
     <StandardDirectory Id="ProgramFiles64Folder">
-      <Directory Id="INSTALLFOLDER" Name="ZeroDelay" />
+      <Directory Id="INSTALLFOLDER" Name="ZeroDelaySandbox" />
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
     <StandardDirectory Id="DesktopFolder" />
 
     <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
       <Component Id="MainExeComp">
-        <File Id="ZeroDelayExe" Source="publish\ZeroDelay.exe" KeyPath="yes">
+        <File Id="ZeroDelaySandboxExe" Source="publish\ZeroDelaySandbox.exe" KeyPath="yes">
           <Shortcut Id="StartMenuShortcut"
                     Directory="ProgramMenuFolder"
-                    Name="ZeroDelay Launcher"
+                    Name="ZeroDelay Sandbox"
                     WorkingDirectory="INSTALLFOLDER"
                     Advertise="yes" />
           <Shortcut Id="DesktopShortcut"
                     Directory="DesktopFolder"
-                    Name="ZeroDelay Launcher"
+                    Name="ZeroDelay Sandbox"
                     WorkingDirectory="INSTALLFOLDER"
                     Advertise="yes" />
         </File>
       </Component>
 
       <Files Include="publish\**">
-        <Exclude Files="publish\ZeroDelay.exe" />
+        <Exclude Files="publish\ZeroDelaySandbox.exe" />
       </Files>
     </ComponentGroup>
 
-    <Feature Id="MainFeature" Title="ZeroDelay Launcher" Level="1">
+    <Feature Id="MainFeature" Title="ZeroDelay Sandbox" Level="1">
       <ComponentGroupRef Id="AppFiles" />
     </Feature>
-
-    <CustomAction Id="CleanupIFEO"
-                  Directory="INSTALLFOLDER"
-                  ExeCommand="&quot;[INSTALLFOLDER]ZeroDelay.exe&quot; --cleanup-ifeo"
-                  Execute="deferred"
-                  Impersonate="no"
-                  Return="ignore" />
-
-    <InstallExecuteSequence>
-      <Custom Action="CleanupIFEO"
-              Before="RemoveFiles"
-              Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
-    </InstallExecuteSequence>
   </Package>
 </Wix>
