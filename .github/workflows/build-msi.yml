@@ -1,0 +1,35 @@
+name: Build ZeroDelay Sandbox MSI
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-msi:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish Self-Contained ZeroDelaySandbox.exe
+        run: |
+          dotnet publish ZeroDelay.csproj -c Release -r win-x64 --self-contained true -p:PublishReadyToRun=true -o publish
+
+      - name: Install WiX Toolset v5.0.2 and Build MSI
+        shell: cmd
+        run: |
+          dotnet tool install --global wix --version 5.0.2
+          "%USERPROFILE%\.dotnet\tools\wix.exe" build -arch x64 -o ZeroDelaySandbox-2.0.0.msi Package.wxs
+
+      - name: Upload MSI Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZeroDelaySandbox-MSI
+          path: ZeroDelaySandbox-2.0.0.msi
